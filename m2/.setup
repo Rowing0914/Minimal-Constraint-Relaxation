@@ -1,0 +1,13 @@
+# install M2
+apt-get update
+apt -y install software-properties-common htop
+# add-apt-repository ppa:macaulay2/macaulay2
+DEBIAN_FRONTEND=noninteractive add-apt-repository -y ppa:macaulay2/macaulay2
+apt -y install macaulay2
+
+# anaconda prep
+export PATH="/opt/conda/bin:$PATH"; conda init; source ~/.bashrc;
+
+mv /usr/share/Macaulay2/MonodromySolver/solveViaMonodromy.m2 /usr/share/Macaulay2/MonodromySolver/solveViaMonodromy-save.m2;
+cp ./solveViaMonodromy.m2 /usr/share/Macaulay2/MonodromySolver/solveViaMonodromy.m2;
+cat /usr/share/Macaulay2/MonodromySolver/solveViaMonodromy.m2
